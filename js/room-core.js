@@ -810,6 +810,7 @@
     static fromJSON(data) {
       const r = new Room(data.code, data.rules);
       Object.assign(r, data);
+      r.rules = E.cleanRules(data.rules); // older saved tables may still allow a 3-bid
       r.memory = new Set(data.memory || []);
       r.rng = Math.random;
       r.now = Date.now;

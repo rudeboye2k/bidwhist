@@ -35,7 +35,7 @@ function saveProfileFromEditor() {
 
 // ---- settings -------------------------------------------------------------
 
-const RULE_CHECKS = ['noTrumpDoubles', 'kittyIsBook', 'forcedDealerBid', 'sportKitty', 'bostonDoubles', 'noJokers', 'ntMinFour', 'renege'];
+const RULE_CHECKS = ['noTrumpDoubles', 'kittyIsBook', 'forcedDealerBid', 'sportKitty', 'bostonDoubles', 'noJokers', 'renege'];
 
 // Online, only the host edits the rules (everyone sees them).
 function rulesLocked() { return G.mode === 'online' && !amHost(); }
@@ -43,7 +43,6 @@ function rulesLocked() { return G.mode === 'online' && !amHost(); }
 function settingsToForm() {
   const f = $('settings-form');
   const r = E.cleanRules(G.nextRules || (G.view && G.mode === 'online' && G.view.rules) || G.rules);
-  f.minBid.value = String(r.minBid);
   f.gameTarget.value = String(r.gameTarget);
   for (const k of RULE_CHECKS) f[k].checked = !!r[k];
   f.leadRule.value = r.leadRule;
@@ -59,7 +58,6 @@ function formToSettings() {
   if (rulesLocked()) return;
   const f = $('settings-form');
   const r = E.cleanRules({
-    minBid: parseInt(f.minBid.value, 10),
     gameTarget: parseInt(f.gameTarget.value, 10),
     leadRule: f.leadRule.value, aiLevel: f.aiLevel.value,
     turnTimer: parseInt(f.turnTimer.value, 10),

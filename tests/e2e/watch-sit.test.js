@@ -42,7 +42,7 @@ function sock(code, name) {
   await page.waitForSelector('#modal-lobby:not(.show)', { timeout: 8000 }).catch(() => {});
   await wait(2500);
   check('turn clock shows on the player who is up', await page.$('.np-timer') !== null);
-  check('Table Rules locked for a non-host', await page.evaluate(() => { document.getElementById('btn-settings').click(); return document.querySelector('#settings-form select[name=minBid]').disabled && !document.getElementById('rules-lock').hidden; }));
+  check('Table Rules locked for a non-host', await page.evaluate(() => { document.getElementById('btn-settings').click(); return document.querySelector('#settings-form select[name=gameTarget]').disabled && !document.getElementById('rules-lock').hidden; }));
   await page.screenshot({ path: OUT + '/watch-seated.png' });
   check('no page errors', errs.length === 0);
   if (errs.length) console.log(errs);

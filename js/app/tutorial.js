@@ -5,16 +5,16 @@
 
 // ---- Learn to Play: a guided hand ------------------------------------------
 // A real hand on a fixed deal (found by search so it shows everything worth
-// teaching: you outbid a 3 with a 4, name Spades Uptown, bury, follow suit,
+// teaching: you outbid the table, name Spades Uptown, bury, follow suit,
 // trump, see a joker and your partner win books — and make it). A lesson
 // card explains each moment; on your turn only the move being taught is
 // allowed, with the reason. Everything is computed by the same coach the
 // Coach option uses, so the lesson always matches the cards on the table.
 // Lesson 2 (No-Trump & Downtown) is a second fixed deal: everyone passes, you
-// (the dealer) must bid, and a fistful of low cards makes 3 No-Trump Downtown.
+// (the dealer) must bid, and a fistful of low cards makes 4 No-Trump Downtown.
 // (In both, trump/direction is called from your own 12 cards, then the kitty.)
 const TUTORIAL_SEED = 1789;
-const LESSON2_SEED = 29802;
+const LESSON2_SEED = 1020;
 // The lessons' deals were chosen with 'regular' computer players: keep them so.
 const LESSON_RULES = E.cleanRules(Object.assign({}, E.DEFAULT_RULES, { aiLevel: 'regular' }));
 const T = { on: false, lesson: 1, seen: {}, auto: false, bid: null, decl: null, play: null, wonBid: false, books: 0 };
@@ -184,7 +184,7 @@ async function tutorialTurn(view) {
       .map((s) => `${seatName(s)} ${G.bids[s].pass ? 'passed' : 'bid <b>' + E.describeBid(G.bids[s]) + '</b>'}`);
     const f = handFacts(myHand());
     if (L2()) {
-      const pts = T.bid ? T.bid.amount : 3;
+      const pts = T.bid ? T.bid.amount : 4;
       await lesson('The auction', 'Everyone passed — and you&rsquo;re the dealer',
         `<p>${said.length ? said.join(', ') + '. ' : ''}When the first three players pass, the <b>dealer must bid</b> (that&rsquo;s a table rule you can switch off).</p>` +
         `<p>No suit here is strong enough for trump — but all those low cards are. Bid <b>${pts} No-Trump</b>: you&rsquo;ll call it <b>Downtown</b>, then pick up the kitty. ` +
@@ -193,12 +193,12 @@ async function tutorialTurn(view) {
       return;
     }
     await lesson('The auction', 'Your bid',
-      `<p>Everyone gets <b>one bid</b>, starting left of the dealer. A bid is a number from <b>3 to 7</b>: the books <i>over six</i> your team promises to take. ` +
+      `<p>Everyone gets <b>one bid</b>, starting left of the dealer. A bid is a number from <b>4 to 7</b>: the books <i>over six</i> your team promises to take. ` +
       `Bid <b>4</b> means <b>10</b> of the 13 books (the kitty counts as one). You can also add <b>No-Trump</b>, but let&rsquo;s keep it simple.</p>` +
       (said.length ? `<p>So far: ${said.join(', ')}.</p>` : '') +
       (G.high && G.highSeat === (G.viewSeat + 2) % 4
-        ? `<p>Yes — that 3 is your own partner&rsquo;s bid. You&rsquo;re allowed to outbid your partner, and you should when your hand is the stronger one: then <i>you</i> name trump and get the kitty.</p>` : '') +
-      `<p>A four beats a three. With ${f.jokers ? 'a joker, ' : ''}${f.n} ${E.SUIT_NAMES[f.longest]}${f.aces ? ` and ${f.aces} ace${f.aces > 1 ? 's' : ''}` : ''}, you can take plenty of books — so <b>bid ${T.bid ? T.bid.amount : 4}</b> and win the auction.</p>`,
+        ? `<p>Yes — that ${G.high.amount} is your own partner&rsquo;s bid. You&rsquo;re allowed to outbid your partner, and you should when your hand is the stronger one: then <i>you</i> name trump and get the kitty.</p>` : '') +
+      (G.high ? `<p>A ${T.bid ? T.bid.amount : 5} beats a ${G.high.amount}. ` : '<p>') + `With ${f.jokers ? 'a joker, ' : ''}${f.n} ${E.SUIT_NAMES[f.longest]}${f.aces ? ` and ${f.aces} ace${f.aces > 1 ? 's' : ''}` : ''}, you can take plenty of books — so <b>bid ${T.bid ? T.bid.amount : 4}</b> and win the auction.</p>`,
       [{ label: 'Got it', value: 'ok', primary: true }]);
   } else if ((view.need === 'declare-suit' || view.need === 'declare-dir') && !T.seen.decl) {
     T.seen.decl = true;
@@ -328,7 +328,7 @@ async function tutorialScore(r) {
         ? `<p>A made bid scores <b>every book over six</b> — and No-Trump counts double: (${books} − 6) × 2 = <b>${r.delta} points</b>.</p>`
         : `<p>A made bid scores <b>every book over six</b>: ${books} − 6 = <b>${r.delta} points</b>. That&rsquo;s why it pays to take extra books even after you&rsquo;ve made it.</p>`)
       : `<p>Getting set costs the bid: <b>${r.delta} points</b>.</p>`) +
-    (L2() ? `<p>If you&rsquo;d been set, you&rsquo;d have lost double too: ${(r.contract ? r.contract.amount : 3) * 2} points. <b>First team to 7 wins the game.</b></p>`
+    (L2() ? `<p>If you&rsquo;d been set, you&rsquo;d have lost double too: ${(r.contract ? r.contract.amount : 4) * 2} points. <b>First team to 7 wins the game.</b></p>`
       : `<p>If you&rsquo;d been set, you&rsquo;d have lost ${r.contract ? r.contract.amount : 4} instead. No-Trump bids score double either way. <b>First team to 7 wins the game.</b></p>`));
   if (L2()) {
     const end2 = await lesson('Lesson 2 done', 'No-Trump & Downtown',

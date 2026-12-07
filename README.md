@@ -216,10 +216,11 @@ players in fixed partnerships, a 54-card deck (52 cards plus both jokers),
 makes **13 books** per hand.
 
 - **The auction.** Starting left of the dealer, each player gets one call:
-  pass, or bid a number **3–7** — just the number — or that number
+  pass, or bid a number **4–7** — just the number — or that number
   **No-Trump** ("four no"). A bid promises *six plus the bid* books: bid 4
   means 10 books. A four is a four: to beat it, bid five, or four No-Trump.
-  If the first three players pass, the dealer is stuck with a minimum bid.
+  If the first three players pass, the dealer is stuck with a minimum bid (4).
+  There's no 3-bid: it made setting the bidders too easy.
 - **Trump, then the kitty.** Whoever bids highest names trump and picks
   **Uptown** (high cards win) or **Downtown** (A, 2, 3 … K — after the ace,
   low wins) from their own 12 cards, *before* seeing the kitty; a No-Trump
@@ -244,7 +245,6 @@ a constant. In-game **Table Rules** lets you change (persisted in the browser):
 
 | Option | Default |
 |---|---|
-| Minimum bid | 3 (or 4) |
 | Game target | 7 (5 / 9 / 11 / 21) |
 | No-Trump scores double | on |
 | Kitty counts as the bidders' first book | on |
@@ -252,7 +252,6 @@ a constant. In-game **Table Rules** lets you change (persisted in the browser):
 | Sport the kitty (shown to the whole table) | off |
 | A made 7-bid (Boston) scores double | off |
 | Play without jokers (52 cards, 4-card kitty) | off |
-| No-Trump bids start at 4 | off |
 | First lead: the high bidder, or left of the dealer | bidder |
 | Renege can be called (follow-suit not enforced; 3 books to the callers) | off |
 | Computer players: Easy / Regular / Sharp | Sharp |

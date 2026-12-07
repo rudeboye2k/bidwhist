@@ -16,7 +16,7 @@ function sock(code, name) {
     const v = m.view;
     if (!c.play || v.turn !== c.seat || !v.you) return;
     const send = (intent) => c.ws.send(JSON.stringify({ type: 'intent', intent }));
-    if (v.need === 'bid') send({ type: 'bid', bid: v.you.mustBid ? { amount: 3, type: 'uptown' } : { pass: true } });
+    if (v.need === 'bid') send({ type: 'bid', bid: v.you.mustBid ? { amount: 4, type: 'uptown' } : { pass: true } });
     else if (v.need === 'declare-suit') send({ type: 'declare', trump: 'S' });
     else if (v.need === 'declare-dir') send({ type: 'declare', direction: 'uptown' });
     else if (v.need === 'discard') send({ type: 'discard', cardIds: v.you.hand.slice(0, 6).map((x) => x.id) });

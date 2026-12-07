@@ -32,6 +32,9 @@ check('no-trump 4 does not beat uptown 5', !E.isLegalBid(nt4, up5));
 check('bid below minimum rejected',
   !E.isLegalBid({ amount: 2, type: 'uptown' }, null, E.DEFAULT_RULES));
 check('pass always legal', E.isLegalBid({ pass: true }, up5));
+check('no 3-bid: 3 is below the minimum', !E.isLegalBid({ amount: 3, type: 'uptown' }, null, E.DEFAULT_RULES) && !E.isLegalBid({ amount: 3, type: 'notrump' }, null, E.DEFAULT_RULES));
+check('4 is the lowest bid', E.isLegalBid({ amount: 4, type: 'uptown' }, null, E.DEFAULT_RULES));
+check('old saved rules with a 3 minimum are lifted to 4', E.cleanRules({ minBid: 3 }).minBid === 4);
 check('books to set: bid 4 needs 4', E.booksToSet(4) === 4);
 check('books to set: bid 7 needs 1', E.booksToSet(7) === 1);
 

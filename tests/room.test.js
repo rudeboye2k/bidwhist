@@ -260,6 +260,7 @@ check('rooms have distinct codes', r1.code !== r2.code);
   check('non-host cannot change rules', r.setRules(b.token, { noJokers: true }).error === 'not-host');
   check('host sets rules in the lobby', !r.setRules(a.token, { noJokers: true, ntMinFour: true, leadRule: 'left', minBid: 3 }).error);
   check('junk rule values are cleaned', (r.setRules(a.token, { noJokers: true, ntMinFour: true, leadRule: 'left', gameTarget: 999 }), r.rules.gameTarget === 7));
+  { const saved = JSON.parse(JSON.stringify(r)); saved.rules.minBid = 3; check('a saved table with a 3 minimum wakes up at 4', Room.fromJSON(saved).rules.minBid === 4); }
   r.start(a.token);
   check('no jokers: 12 cards each, 4-card kitty', r.hands.every((h) => h.length === 12) && r.kitty.length === 4 &&
     !r.hands.flat().concat(r.kitty).some((c) => c.joker));

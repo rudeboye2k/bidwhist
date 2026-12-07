@@ -56,14 +56,14 @@ async function runLesson(b, label, opts) {
     await p.waitForTimeout(150);
   }
   check(`${label}: lesson 2 runs start to finish`, done);
-  check(`${label}: only "Bid 3 No-Trump" is allowed (${bidLock})`, /Bid 3:off \| Bid 3 No-Trump:on \| Pass:off/.test(bidLock || ''));
+  check(`${label}: only "Bid 4 No-Trump" is allowed (${bidLock})`, /Bid 4:off \| Bid 4 No-Trump:on \| Pass:off/.test(bidLock || ''));
   check(`${label}: only Downtown can be called (${dirLock})`, /Uptown.*:off \| Downtown.*:on/.test(dirLock || ''));
   check(`${label}: six cards outlined to bury`, buried === 6);
   const want = ['No-Trump: no boss suit', 'Downtown: low cards win', 'Your 12 cards', 'Everyone passed — and you’re the dealer',
     'Call it Downtown', 'Everyone knows the deal now', 'You won it — give me da kitty!', 'Bury six cards', 'You lead the first book'];
   check(`${label}: lessons come in teaching order`, want.every((w, i) => titles[i] === w));
   check(`${label}: covers the joker throw-off and scoring`, titles.some((t) => /worth nothing here/.test(t)) && titles.includes('You made it!'));
-  check(`${label}: No-Trump scores double (${scoreSeen})`, scoreSeen === '6');
+  check(`${label}: No-Trump scores double (${scoreSeen})`, scoreSeen === '8');
   check(`${label}: no page errors`, errs.length === 0);
   if (errs.length) console.log(errs);
   console.log(`  ${label} lessons:`, titles.join(' → '));

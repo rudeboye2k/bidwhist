@@ -21,7 +21,7 @@
   const RANK_NAMES = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
 
   const DEFAULT_RULES = {
-    minBid: 3,            // lowest permitted bid (3 or 4 are both common)
+    minBid: 4,            // lowest permitted bid: 4 (a 3-bid made it too easy to set)
     gameTarget: 7,        // first team to this score wins; -gameTarget loses
     noTrumpDoubles: true, // no-trump contracts score double, made or set
     kittyIsBook: true,    // the kitty/discard counts as the bidders' first book
@@ -72,7 +72,7 @@
   function cleanRules(r) {
     const d = DEFAULT_RULES, o = {};
     r = r || {};
-    o.minBid = r.minBid === 4 ? 4 : 3;
+    o.minBid = 4; // fixed: bids run 4–7 (older saved rules with 3 are lifted)
     o.gameTarget = [5, 7, 9, 11, 21].includes(r.gameTarget) ? r.gameTarget : d.gameTarget;
     for (const k of ['noTrumpDoubles', 'kittyIsBook', 'forcedDealerBid', 'sportKitty', 'bostonDoubles', 'noJokers', 'ntMinFour', 'renege'])
       o[k] = typeof r[k] === 'boolean' ? r[k] : d[k];
