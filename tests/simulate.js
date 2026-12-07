@@ -38,14 +38,14 @@ function runSession(hands, rules, learner, seed) {
     const dealer = h % 4;
     const { hands: d, kitty } = E.deal(E.shuffle(E.newDeck(), dealRng));
 
-    let high = null, hs = null, hp = null;
+    let high = null, hs = null, hp = null, forced = false;
     for (let i = 1; i <= 4; i++) {
       const seat = (dealer + i) % 4;
       const mustBid = rules.forcedDealerBid && seat === dealer && high === null;
       const { bid, plan } = AI.chooseBid(d[seat], high, rules, mustBid, noiseRng, learner, seat);
       if (!bid.pass) {
         if (!E.isLegalBid(bid, high, rules)) throw new Error('AI made illegal bid');
-        bid._seat = seat; high = bid; hs = seat; hp = plan;
+        bid._seat = seat; high = bid; hs = seat; hp = plan; forced = mustBid;
       }
     }
     if (high === null) continue;
@@ -83,7 +83,7 @@ function runSession(hands, rules, learner, seed) {
     bidN++; made += res.made ? 1 : 0; net += res.delta; bidSum += contract.amount;
     if (learner) AI.observeHand(learner, {
       declarerSeat: hs, amount: contract.amount, needed: res.needed,
-      bidTeamBooks: btb, made: res.made, calibrate: true,
+      bidTeamBooks: btb, made: res.made, calibrate: !forced, // a forced dealer bid isn't the AI's choice
     });
   }
   return { net: net / bidN, made: (made / bidN) * 100, avgBid: bidSum / bidN, bias: learner ? learner.bidBias : 0 };

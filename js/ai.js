@@ -106,11 +106,12 @@
   //     over/under-shoot, surfaced to the UI as the table's "read" on you.
 
   // Wide band + slow EWMA: natural make-rate variance stays inside the band, so
-  // bidBias holds at 0 during healthy play. (Since the bidder sees the kitty
-  // before naming trump, bots make ~83% of contracts; the top of the band sits
-  // above that, so a good run doesn't goad them into overbidding.) Only a sustained drift (a rule set
+  // bidBias holds at 0 during healthy play. (With 4 as the lowest bid, bots make
+  // ~65% of the contracts they choose — forced dealer bids aren't counted; the
+  // band straddles that, and its top sits well above, so a good run doesn't goad
+  // them into overbidding.) Only a sustained drift (a rule set
   // the static tuning doesn't fit) pushes the EWMA out far enough to react.
-  const HEALTHY_LO = 0.58, HEALTHY_HI = 0.97;
+  const HEALTHY_LO = 0.48, HEALTHY_HI = 0.97;
 
   function seatModel() { return { declares: 0, avgBid: 0, surplus: 0, madeRate: 0.6 }; }
 

@@ -272,7 +272,7 @@
       this.hands = [null, null, null, null];
       this.kitty = null;
       this.bids = [null, null, null, null];
-      this.high = null; this.highSeat = null; this.plans = {};
+      this.high = null; this.highSeat = null; this.plans = {}; this.forcedBid = false;
       this.contract = null;
       this.books = [0, 0];
       this.seatBooks = [0, 0, 0, 0]; // books each player took this hand (nameplates)
@@ -370,6 +370,7 @@
       this.bids[seat] = bid.pass ? { pass: true } : { amount: bid.amount, type: E.bidKind(bid.type) };
       if (!bid.pass) {
         this.bids[seat]._seat = seat;
+        this.forcedBid = this._mustBid(seat); // the dealer stuck with it, not a choice
         this.high = this.bids[seat]; this.highSeat = seat;
       }
       events.push({ t: 'bid', seat, bid: this.bids[seat] });
@@ -527,7 +528,8 @@
       aiLib.observeHand(this.learner, {
         declarerSeat: this.highSeat, amount: this.contract.amount, needed: res.needed,
         bidTeamBooks: this.books[bidTeam], made: res.made,
-        calibrate: this.seats[this.highSeat].kind === 'ai',
+        // Tune only on bids the computer chose: not a human's, not a forced dealer bid.
+        calibrate: this.seats[this.highSeat].kind === 'ai' && !this.forcedBid,
       });
       events.push({ t: 'handend', result: this.lastResult });
       const winner = E.gameOver(this.scores, this.rules);
