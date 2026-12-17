@@ -76,7 +76,7 @@ const stage = (p) => p.evaluate(() => ({
     }
     check(`${name}: the first book sets off the Christmas flyover`, flew && (await p.evaluate(() => window.__fly[0])) === 'christmas');
     check(`${name}: the flyover lets taps through`, !during || during.taps === 'none');
-    await p.waitForTimeout(4800);
+    await p.waitForTimeout(6200); // the sleigh's run is 5.6s
     check(`${name}: …and cleans itself up`, !(await p.$('canvas.flyover')));
     check(`${name}: only once per hand`, (await p.evaluate(() => window.__fly.length)) === 1);
     check(`${name}: no page errors`, errs.length === 0);
