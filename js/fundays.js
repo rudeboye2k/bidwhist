@@ -209,16 +209,15 @@
   //   table — the scene that dresses the table: the federal holiday whenever
   //           one is in its window (Christmas lights stay up all week), else
   //           the day's first fun day;
-  //   stage — the start-screen showpiece: the federal holiday on its actual
-  //           date, otherwise that day's fun day if there is one;
+  //   stage — the start-screen showpiece: the federal holiday all through its
+  //           window too, else the day's first fun day;
   //   also  — everything else happening that day ("Also today").
   function scene(date, Holidays, includeFun) {
     const d = date || new Date();
     const fed = Holidays.holidayOn(d);
-    const fedToday = !!(fed && same(fed.when, d));
     const fun = includeFun === false ? [] : on(d);
     const table = fed || fun[0] || null;
-    const stage = fedToday || !fun.length ? fed : fun[0];
+    const stage = fed || fun[0] || null;
     const also = [fed, ...fun].filter((x) => x && x !== stage);
     return { table, stage, also };
   }

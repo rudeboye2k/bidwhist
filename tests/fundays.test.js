@@ -27,13 +27,17 @@ check('a plain day has none', ids('2027-03-03').length === 0);
 
 // Sharing the stage with federal holidays.
 let s = F.scene(at('2026-11-27'), H);
-check('Nov 27: table keeps Thanksgiving week, stage is Buy Nothing Day', s.table.id === 'thanksgiving' && s.stage.id === 'buynothing' && s.also.some((x) => x.id === 'thanksgiving'));
+check('Nov 27: Thanksgiving week keeps the table and the stage, Buy Nothing Day also today', s.table.id === 'thanksgiving' && s.stage.id === 'thanksgiving' && s.also.some((x) => x.id === 'buynothing'));
 s = F.scene(at('2026-11-26'), H);
 check('Thanksgiving Day itself: Thanksgiving takes the stage', s.stage.id === 'thanksgiving');
 s = F.scene(at('2026-12-25'), H);
 check('Christmas Day: Christmas on stage, No-"L" Day as also-today', s.stage.id === 'christmas' && s.also.some((x) => x.id === 'noelday'));
 s = F.scene(at('2026-12-18'), H);
-check('Dec 18: Christmas lights on the table, the plunger on stage', s.table.id === 'christmas' && s.stage.id === 'plunger');
+check('Dec 18: Christmas on the table and the stage, the plunger also today', s.table.id === 'christmas' && s.stage.id === 'christmas' && s.also.some((x) => x.id === 'plunger'));
+s = F.scene(at('2026-12-31'), H);
+check('New Year\'s Eve: New Year\'s on stage, not Unlucky Day', s.stage.id === 'newyear' && s.also.some((x) => x.id === 'unlucky'));
+s = F.scene(at('2026-12-30'), H);
+check('outside a holiday window a fun day still gets the stage', s.stage.kind === 'fun');
 s = F.scene(at('2026-12-05'), H);
 check('Dec 5: Krampusnacht on stage, Repeal Day also today', s.stage.id === 'krampusnacht' && s.also.map((x) => x.id).join() === 'repealday');
 s = F.scene(at('2026-12-05'), H, false);

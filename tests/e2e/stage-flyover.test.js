@@ -20,11 +20,11 @@ const stage = (p) => p.evaluate(() => ({
     const p = await ctx.newPage();
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 
-    // A fun day inside a federal holiday's window: fun day on stage, holiday on the table.
+    // A fun day inside a federal holiday's window: the holiday keeps the stage and the table.
     await p.goto(ORIGIN + '/?date=2026-11-27');
     let s = await stage(p);
-    check(`${name}: Nov 27 stage is Buy Nothing Day`, s.title === 'Buy Nothing Day' && s.canvas);
-    check(`${name}: …the table keeps Thanksgiving week`, s.table === 'thanksgiving' && s.chips.some((c) => /Thanksgiving/.test(c)));
+    check(`${name}: Nov 27 stage keeps Thanksgiving week`, s.title === 'Happy Thanksgiving!' && s.canvas);
+    check(`${name}: …on the table too, Buy Nothing Day also today`, s.table === 'thanksgiving' && s.chips.some((c) => /Buy Nothing Day/.test(c)));
     check(`${name}: no sideways scroll`, !s.sideways);
     // The stage sits at the top of the screen (not hanging off it) and the menu is reachable.
     await p.waitForTimeout(1300); // after its 1s zoom-in entrance

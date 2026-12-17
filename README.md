@@ -96,9 +96,10 @@ online play is powered by a small Cloudflare Worker.
 - **Fun & obscure days:** ~100 light-hearted days (`js/fundays.js`) — Buy
   Nothing Day, GivingTuesday, Krampusnacht, Repeal Day, Bubble Wrap
   Appreciation Day, Tau Day, Wear a Plunger on Your Head Day… — each with its
-  own scene and line. A federal holiday keeps the table decorated through its
-  window, while a fun day takes the start screen on its date ("Also today"
-  shows the rest). Separate switch: Table Rules → Look & sound. Preview any
+  own scene and line. Through a federal holiday's window (Thanksgiving week,
+  Christmas from the 18th…) the holiday keeps the table and the start screen,
+  and that day's fun days show under "Also today"; on other dates a fun day
+  takes the start screen. Separate switch: Table Rules → Look & sound. Preview any
   day with `?date=YYYY-MM-DD` or `?holiday=<id>`.
 - **First-book flyover:** on a federal holiday, the first book of every hand
   sends something across the screen (`js/app/flyover.js`): Santa's sleigh,
