@@ -34,6 +34,7 @@ s = F.scene(at('2026-12-25'), H);
 check('Christmas Day: Christmas on stage, No-"L" Day as also-today', s.stage.id === 'christmas' && s.also.some((x) => x.id === 'noelday'));
 s = F.scene(at('2026-12-18'), H);
 check('Dec 18: Christmas on the table and the stage, the plunger also today', s.table.id === 'christmas' && s.stage.id === 'christmas' && s.also.some((x) => x.id === 'plunger'));
+check('the scene carries the day shown (for the start screen\'s date)', s.date.getDate() === 18);
 s = F.scene(at('2026-12-31'), H);
 check('New Year\'s Eve: New Year\'s on stage, not Unlucky Day', s.stage.id === 'newyear' && s.also.some((x) => x.id === 'unlucky'));
 s = F.scene(at('2026-12-30'), H);

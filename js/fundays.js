@@ -219,7 +219,7 @@
     const table = fed || fun[0] || null;
     const stage = fed || fun[0] || null;
     const also = [fed, ...fun].filter((x) => x && x !== stage);
-    return { table, stage, also };
+    return { table, stage, also, date: d };
   }
 
   return { LIST, PALETTES, on, byId, scene };

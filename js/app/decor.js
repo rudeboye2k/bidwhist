@@ -81,7 +81,7 @@ function clearHoliday() {
 function applyHoliday() {
   clearHoliday();
   const sc = currentScene();
-  buildStage(sc.stage, sc.also);   // the start-screen showpiece
+  buildStage(sc.stage, sc.also, sc.date);   // the start-screen showpiece
   const h = sc.table;
   if (!h) return;
   Decor.holiday = h;

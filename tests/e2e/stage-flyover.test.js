@@ -24,6 +24,7 @@ const stage = (p) => p.evaluate(() => ({
     await p.goto(ORIGIN + '/?date=2026-11-27');
     let s = await stage(p);
     check(`${name}: Nov 27 stage keeps Thanksgiving week`, s.title === 'Happy Thanksgiving!' && s.canvas);
+    check(`${name}: …dated today, not Thanksgiving Day`, /November 27/.test(await p.textContent('.stage-eyebrow')));
     check(`${name}: …on the table too, Buy Nothing Day also today`, s.table === 'thanksgiving' && s.chips.some((c) => /Buy Nothing Day/.test(c)));
     check(`${name}: no sideways scroll`, !s.sideways);
     // The stage sits at the top of the screen (not hanging off it) and the menu is reachable.

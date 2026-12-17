@@ -11,7 +11,7 @@
 // hidden or the tab isn't visible, and "reduce motion" gets a still frame.
 const Stage = { item: null, scene: null };
 
-function buildStage(item, also) {
+function buildStage(item, also, date) {
   removeStage();
   if (!item) return;
   Stage.item = item;
@@ -20,7 +20,8 @@ function buildStage(item, also) {
   const stage = document.createElement('section');
   stage.className = 'hol holiday-stage';
   stage.setAttribute('aria-label', item.name);
-  const when = item.when || item.date(new Date().getFullYear());
+  // The day being shown (Dec 18 in Christmas week); a ?holiday= preview uses the holiday's own date.
+  const when = date || item.when || item.date(new Date().getFullYear());
   const eyebrow = item.kind === 'fun' ? 'Today is' : (item.solemn ? 'Today we honor' : 'Happy holidays from the table');
   stage.innerHTML = `
     <canvas class="stage-canvas" aria-hidden="true"></canvas>
